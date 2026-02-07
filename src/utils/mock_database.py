@@ -21,84 +21,104 @@ class MockDatabase:
         today = datetime.now()
         return [
             {
-                "ID": 1001,
-                "Date": (today - timedelta(days=3)).strftime("%Y-%m-%d"),
-                "Product": "Widget A",
+                "Production Order": "PO-2401",
+                "DueDate": (today - timedelta(days=3)).strftime("%Y-%m-%d"),
+                "Item #": "AC-1001",
+                "Description": "Power Cord 6ft 14/3 SJT",
                 "Quantity": 150,
-                "Status": "Completed",
-                "Operator": "John Smith"
+                "End 1": "5-15P",
+                "End 2": "C13",
+                "Status": "Completed"
             },
             {
-                "ID": 1002,
-                "Date": (today - timedelta(days=3)).strftime("%Y-%m-%d"),
-                "Product": "Widget B",
+                "Production Order": "PO-2402",
+                "DueDate": (today - timedelta(days=3)).strftime("%Y-%m-%d"),
+                "Item #": "AC-1002",
+                "Description": "Extension Cord 25ft 16/3 SJTW",
                 "Quantity": 200,
-                "Status": "Completed",
-                "Operator": "Jane Doe"
+                "End 1": "5-15P",
+                "End 2": "5-15R",
+                "Status": "Completed"
             },
             {
-                "ID": 1003,
-                "Date": (today - timedelta(days=2)).strftime("%Y-%m-%d"),
-                "Product": "Widget A",
+                "Production Order": "PO-2403",
+                "DueDate": (today - timedelta(days=2)).strftime("%Y-%m-%d"),
+                "Item #": "AC-1003",
+                "Description": "Heavy Duty Cord 12/3 SJTOW",
                 "Quantity": 175,
-                "Status": "In Progress",
-                "Operator": "John Smith"
+                "End 1": "5-20P",
+                "End 2": "TT",
+                "Status": "In Progress"
             },
             {
-                "ID": 1004,
-                "Date": (today - timedelta(days=2)).strftime("%Y-%m-%d"),
-                "Product": "Component X",
+                "Production Order": "PO-2404",
+                "DueDate": (today - timedelta(days=2)).strftime("%Y-%m-%d"),
+                "Item #": "AC-1004",
+                "Description": "Computer Power Cord 10ft 18/3",
                 "Quantity": 300,
-                "Status": "Completed",
-                "Operator": "Mike Johnson"
+                "End 1": "C14",
+                "End 2": "C13",
+                "Status": "Completed"
             },
             {
-                "ID": 1005,
-                "Date": (today - timedelta(days=1)).strftime("%Y-%m-%d"),
-                "Product": "Widget C",
+                "Production Order": "PO-2405",
+                "DueDate": (today - timedelta(days=1)).strftime("%Y-%m-%d"),
+                "Item #": "AC-1005",
+                "Description": "Twist Lock Cord 12/3 SJTOW",
                 "Quantity": 125,
-                "Status": "Completed",
-                "Operator": "Sarah Wilson"
+                "End 1": "L6-20P",
+                "End 2": "L6-20R",
+                "Status": "Completed"
             },
             {
-                "ID": 1006,
-                "Date": today.strftime("%Y-%m-%d"),
-                "Product": "Widget B",
+                "Production Order": "PO-2406",
+                "DueDate": today.strftime("%Y-%m-%d"),
+                "Item #": "AC-1006",
+                "Description": "Extension Cord 50ft 12/3 SJTW",
                 "Quantity": 180,
-                "Status": "In Progress",
-                "Operator": "Jane Doe"
+                "End 1": "5-15P",
+                "End 2": "5-15R",
+                "Status": "In Progress"
             },
             {
-                "ID": 1007,
-                "Date": today.strftime("%Y-%m-%d"),
-                "Product": "Component X",
+                "Production Order": "PO-2407",
+                "DueDate": today.strftime("%Y-%m-%d"),
+                "Item #": "AC-1007",
+                "Description": "Server Power Cord 18/3 SJT",
                 "Quantity": 220,
-                "Status": "Pending",
-                "Operator": "Tom Brown"
+                "End 1": "C14",
+                "End 2": "C19",
+                "Status": "Pending"
             },
             {
-                "ID": 1008,
-                "Date": (today + timedelta(days=1)).strftime("%Y-%m-%d"),
-                "Product": "Widget A",
+                "Production Order": "PO-2408",
+                "DueDate": (today + timedelta(days=1)).strftime("%Y-%m-%d"),
+                "Item #": "AC-1008",
+                "Description": "Hospital Grade Cord 14/3 SJT",
                 "Quantity": 160,
-                "Status": "Scheduled",
-                "Operator": "John Smith"
+                "End 1": "5-15PH",
+                "End 2": "C13",
+                "Status": "Scheduled"
             },
             {
-                "ID": 1009,
-                "Date": (today + timedelta(days=2)).strftime("%Y-%m-%d"),
-                "Product": "Component Y",
+                "Production Order": "PO-2409",
+                "DueDate": (today + timedelta(days=2)).strftime("%Y-%m-%d"),
+                "Item #": "AC-1009",
+                "Description": "Locking Cord 16/3 SJTO",
                 "Quantity": 280,
-                "Status": "Scheduled",
-                "Operator": "Lisa Chen"
+                "End 1": "5-15PCL",
+                "End 2": "5-15R",
+                "Status": "Scheduled"
             },
             {
-                "ID": 1010,
-                "Date": (today + timedelta(days=3)).strftime("%Y-%m-%d"),
-                "Product": "Widget C",
+                "Production Order": "PO-2410",
+                "DueDate": (today + timedelta(days=3)).strftime("%Y-%m-%d"),
+                "Item #": "AC-1010",
+                "Description": "Industrial Cord 10/3 SJTOW",
                 "Quantity": 190,
-                "Status": "Scheduled",
-                "Operator": "David Lee"
+                "End 1": "L14-30P",
+                "End 2": "L14-30R",
+                "Status": "Scheduled"
             },
         ]
 
@@ -118,7 +138,7 @@ class MockDatabase:
         week_data = []
         
         for record in all_data:
-            record_date = datetime.strptime(record["Date"], "%Y-%m-%d")
+            record_date = datetime.strptime(record["DueDate"], "%Y-%m-%d")
             if week_start <= record_date <= week_end:
                 week_data.append(record)
         

@@ -152,7 +152,7 @@ class MainWindow:
         all_data = MockDatabase.get_sample_data()
         filtered_data = [
             record for record in all_data 
-            if start_date.strftime("%Y-%m-%d") <= record["Date"] <= end_date.strftime("%Y-%m-%d")
+            if start_date.strftime("%Y-%m-%d") <= record["DueDate"] <= end_date.strftime("%Y-%m-%d")
         ]
         
         if self.data_table:
